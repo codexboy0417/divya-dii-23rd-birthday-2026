@@ -266,14 +266,22 @@ export function createSantaSnowGifts(
 
   return {
     update(dt: number, t: number, isMobile: boolean) {
-      // Wide elliptical roaming path so Santa walks across the whole visible screen
-      const rx = isMobile ? 2.15 : 4.75;
-      const rz = isMobile ? 2.45 : 2.75;
+      // Wide elliptical roaming path well outside the cake & pedestal (r_pedestal = 2.15)
+      const rx = isMobile ? 2.85 : 5.0;
+      const rz = isMobile ? 3.15 : 3.25;
       const zCenter = -0.35;
       const angle = t * walkSpeed;
 
-      const sx = Math.cos(angle) * rx;
-      const sz = zCenter + Math.sin(angle) * rz;
+      let sx = Math.cos(angle) * rx;
+      let sz = zCenter + Math.sin(angle) * rz;
+
+      // Guarantee Santa never steps inside the cake or pedestal on any screen
+      const minClearR = isMobile ? 2.95 : 3.15;
+      const curR = Math.hypot(sx, sz);
+      if (curR < minClearR && curR > 0.001) {
+        sx = (sx / curR) * minClearR;
+        sz = (sz / curR) * minClearR;
+      }
 
       // Tangent velocity so Santa faces the exact direction he walks
       const vx = -Math.sin(angle) * rx;

@@ -516,9 +516,9 @@ export const GlbCakeHero: React.FC<GlbCakeHeroProps> = ({
           const aspect = cw / Math.max(1, ch);
           const safeTan = tanHalf * 0.80;
           const distUp = (totalMaxY - midY) / safeTan;
-          const distDown = (midY + 2.65 * 0.24) / safeTan + 2.65;
-          const distX = 2.65 / (safeTan * Math.max(0.45, aspect));
-          const dist = Math.max(distUp, distDown, distX, 12.2);
+          const distDown = (midY + 3.05 * 0.24) / safeTan + 3.05;
+          const distX = (aspect < 0.85 ? 3.35 : 2.75) / (safeTan * Math.max(0.42, aspect));
+          const dist = Math.max(distUp, distDown, distX, 12.6);
           controls.target.set(0, midY, 0);
           camera.position.set(0, midY + dist * 0.20, dist);
           controls.update();
