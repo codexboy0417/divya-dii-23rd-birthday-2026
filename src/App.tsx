@@ -113,10 +113,32 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const userPausedRef = useRef(false);
+  const isSongPlayingRef = useRef(false);
+
   useEffect(() => {
-    const unsub = birthdayAudio.subscribeProgress((p) => setSong(p));
+    const unsub = birthdayAudio.subscribeProgress((p) => {
+      isSongPlayingRef.current = p.isPlaying;
+      setSong(p);
+    });
+
+    // Attempt immediate autoplay on load
+    void birthdayAudio.startBirthdaySong(true).catch(() => {});
+
+    // If browser blocks autoplay until first gesture, start on the very first interaction
+    const startOnFirstGesture = () => {
+      if (userPausedRef.current || isSongPlayingRef.current) return;
+      void birthdayAudio.startBirthdaySong(true).catch(() => {});
+    };
+    window.addEventListener('pointerdown', startOnFirstGesture, { passive: true });
+    window.addEventListener('touchstart', startOnFirstGesture, { passive: true });
+    window.addEventListener('keydown', startOnFirstGesture, { passive: true });
+
     return () => {
       unsub();
+      window.removeEventListener('pointerdown', startOnFirstGesture);
+      window.removeEventListener('touchstart', startOnFirstGesture);
+      window.removeEventListener('keydown', startOnFirstGesture);
       birthdayAudio.stopMicrophone();
       birthdayAudio.stopBirthdaySong();
     };
@@ -239,8 +261,10 @@ export function App() {
 
   const toggleSong = async () => {
     if (song.isPlaying) {
+      userPausedRef.current = true;
       birthdayAudio.pauseBirthdaySong();
     } else {
+      userPausedRef.current = false;
       await birthdayAudio.startBirthdaySong(true);
     }
   };
