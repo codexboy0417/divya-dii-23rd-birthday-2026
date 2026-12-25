@@ -5,8 +5,6 @@ dist/
 .env.*
 .DS_Store
 Thumbs.db
-
-# Duplicate root archives already placed in public/models/ and src/assets/memories/
-/candy-covered_cake_draft.glb
-/santa_claus.glb
-/PICS
+PICS
+candy-covered_cake_draft.glb
+santa_claus.glb
