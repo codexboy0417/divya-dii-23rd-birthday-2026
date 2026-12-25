@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --sapphire: #3c507d;
+  --royal-blue: #112250;
+  --quicksand: #e0c58f;
+  --swan-wing: #f5f0e9;
+  --shellstone: #d9cbc2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--swan-wing);
+    color: var(--royal-blue);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--swan-wing);
+    color: var(--royal-blue);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Typography system inspired by uploaded luxury swatch & lettering references */
+.font-cinzel {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-script-flow {
+  font-family: 'Great Vibes', 'Playfair Display', cursive;
+}
+
+.font-mono-rx {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 3D Extruded Sculptural Typography Effects (crisp on desktop & mobile) */
+.text-3d-royal {
+  color: #112250;
+  text-shadow:
+    1px 1px 0 #e0c58f,
+    2px 2px 0 #d9cbc2,
+    3px 4px 12px rgba(17, 34, 80, 0.14);
+}
+
+.text-3d-quicksand {
+  color: #f5f0e9;
+  text-shadow:
+    1px 1px 0 #e0c58f,
+    2px 2px 0 #3c507d,
+    3px 5px 16px rgba(17, 34, 80, 0.45);
+}
+
+.text-3d-script-rose {
+  color: #3c507d;
+  text-shadow:
+    1px 1px 0 #f5f0e9,
+    2px 2px 0 #e0c58f,
+    2px 4px 10px rgba(17, 34, 80, 0.14);
+}
+
+.text-3d-script-gold {
+  color: #e0c58f;
+  text-shadow:
+    1px 1px 0 #3c507d,
+    2px 2px 0 #112250,
+    3px 5px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Frosted Glassmorphism + Soft Claymorphism Card (Swan Wing & Quicksand) */
+.card-royal-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.90) 0%,
+    rgba(245, 240, 233, 0.80) 100%
+  );
+  border: 1px solid rgba(224, 197, 143, 0.65);
+  box-shadow:
+    0 24px 52px rgba(10, 20, 48, 0.24),
+    inset 4px 4px 14px rgba(255, 255, 255, 0.92),
+    inset -4px -4px 14px rgba(60, 80, 125, 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Dark Sapphire Frosted Glass Panel */
+.glass-panel-royal {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(60, 80, 125, 0.12) 100%
+  );
+  border: 1px solid rgba(224, 197, 143, 0.32);
+  box-shadow:
+    0 20px 44px rgba(6, 12, 32, 0.35),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.25),
+    inset -2px -2px 12px rgba(17, 34, 80, 0.3);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* Tactile Claymorphism Card Surface (Light & Dark variants) */
+.clay-surface-swan {
+  background: linear-gradient(145deg, #fbf8f4 0%, #f1e9df 100%);
+  border: 1px solid rgba(224, 197, 143, 0.6);
+  box-shadow:
+    0 24px 48px rgba(17, 34, 80, 0.11),
+    inset 8px 8px 18px rgba(255, 255, 255, 0.92),
+    inset -8px -8px 18px rgba(201, 185, 168, 0.42);
+}
+
+.clay-orb-royal {
+  background: radial-gradient(circle at 30% 28%, #4d67a1 0%, #24396b 58%, #112250 100%);
+  box-shadow:
+    0 28px 56px rgba(6, 12, 32, 0.48),
+    inset 8px 8px 20px rgba(255, 255, 255, 0.22),
+    inset -12px -12px 24px rgba(8, 16, 40, 0.65);
+}
+
+.clay-orb-gold {
+  background: radial-gradient(circle at 32% 28%, #f7e7c0 0%, #e0c58f 55%, #b5924c 100%);
+  box-shadow:
+    0 24px 48px rgba(17, 34, 80, 0.28),
+    inset 6px 6px 16px rgba(255, 255, 255, 0.72),
+    inset -8px -8px 18px rgba(125, 92, 31, 0.35);
+}
+
+.clay-orb-swan {
+  background: radial-gradient(circle at 30% 28%, #ffffff 0%, #f5f0e9 58%, #d9cbc2 100%);
+  box-shadow:
+    0 22px 44px rgba(17, 34, 80, 0.10),
+    inset 8px 8px 18px rgba(255, 255, 255, 0.95),
+    inset -8px -8px 18px rgba(180, 162, 148, 0.35);
+}
+
+@keyframes clay-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.animate-clay-float {
+  animation: clay-float 7s ease-in-out infinite;
+}
+
+.animate-clay-float-slow {
+  animation: clay-float 10s ease-in-out infinite reverse;
+}
+
+/* Clean warm photo color grading */
+.photo-bright {
+  filter: brightness(1.02) contrast(1.04) saturate(1.02);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.photo-bright:hover {
+  filter: brightness(1.06) contrast(1.06) saturate(1.08);
+}
+
+/* Ken Burns gentle spotlight animation */
+@keyframes kenburns-soft {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns-soft 9s ease-out forwards;
+}
+
+/* Gold ECG line trace */
+@keyframes ecg-trace {
+  0% {
+    stroke-dashoffset: 520;
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+}
+
+.animate-ecg-trace {
+  stroke-dasharray: 520;
+  animation: ecg-trace 3s ease-in-out infinite;
+}
+
+/* Scrollbar styled with Sapphire & Quicksand */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f0e9;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(60, 80, 125, 0.42);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #112250;
+}
